@@ -1,21 +1,26 @@
+<!-- Estrutura principal em HTML5; CSS e JavaScript ficam em arquivos separados. -->
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
+<!-- A viewport adapta a largura de referência às telas de celulares. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conheça a Velora, uma central de suporte de TI para consultar chamados e acompanhar indicadores.">
   <meta name="theme-color" content="#35206b">
   <title>Velora | Suporte de TI</title>
   <link rel="stylesheet" href="style.css">
+<!-- O defer executa o script quando o HTML já foi analisado. -->
   <script src="script.js" defer></script>
 </head>
 <body>
+<!-- Link de salto permite pular o menu pela navegação por teclado. -->
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" id="brand-link" href="#inicio" aria-label="Velora, início">
         <span class="brand-mark" aria-hidden="true"></span><span>velora</span>
       </a>
+<!-- Este menu apresenta somente as seções públicas do site. -->
       <nav class="site-nav" id="public-nav" aria-label="Navegação pública">
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#recursos">Recursos</a>
@@ -23,6 +28,7 @@
         <a href="#contato">Contato</a>
         <a class="button button-small" href="#entrar">Entrar <span aria-hidden="true">↗</span></a>
       </nav>
+<!-- O menu interno começa oculto e aparece após a entrada de apresentação. -->
       <nav class="site-nav" id="internal-nav" aria-label="Área interna" hidden>
         <a href="#painel">Painel</a>
         <a href="#chamados">Chamados</a>
@@ -30,6 +36,7 @@
         <a href="#preferencias">Preferências</a>
         <button class="button button-small" id="logout" type="button">Sair</button>
       </nav>
+<!-- Os atributos data-font e data-theme identificam os controles para o JavaScript. -->
       <div class="access-tools" role="group" aria-label="Controles de acessibilidade">
         <button type="button" data-font="-1" aria-label="Diminuir tamanho do texto">A−</button>
         <button type="button" data-font="1" aria-label="Aumentar tamanho do texto">A+</button>
@@ -38,11 +45,13 @@
     </div>
   </header>
 
+<!-- A região principal reúne as seções públicas e internas da aplicação. -->
   <main id="conteudo" tabindex="-1">
     <div id="home">
       <h1 class="sr-only">Velora, central de suporte de TI</h1>
       <!-- Cada slide já existe no HTML. O JavaScript alterna quais ficam visíveis. -->
       <section class="container hero" aria-label="Destaques da Velora">
+<!-- Os slides já estão no HTML; JavaScript altera qual deles fica visível. -->
         <div class="carousel" id="carousel" role="region" aria-roledescription="carrossel" aria-label="Suporte de TI">
           <div class="slides" id="slides">
             <article class="slide" aria-roledescription="slide" aria-label="1 de 3">
@@ -73,6 +82,7 @@
               <div class="slide-media"><img src="assets/tecnologia.jpg" alt=""></div>
             </article>
           </div>
+<!-- Indicadores, pausa e setas permitem controlar o carrossel manualmente. -->
           <div class="carousel-controls">
             <div class="carousel-dots" role="group" aria-label="Selecionar um slide">
               <button type="button" data-slide="0" aria-label="Slide 1, central de suporte" aria-current="true"></button>
@@ -90,6 +100,7 @@
         </div>
       </section>
 
+<!-- Os artigos apresentam as funcionalidades centrais em cartões semânticos. -->
       <section class="container section" id="recursos" aria-labelledby="resources-title">
         <div class="section-heading" tabindex="-1">
           <p class="eyebrow">Recursos</p>
@@ -114,6 +125,7 @@
         </div>
       </section>
 
+<!-- A lista ordenada apresenta uma sequência de três etapas. -->
       <section class="section workflow" id="como-funciona" aria-labelledby="workflow-title">
         <div class="container workflow-layout">
           <div class="section-heading" tabindex="-1">
@@ -136,6 +148,7 @@
         </div>
       </div>
 
+<!-- Este formulário apenas valida os campos; não envia mensagens. -->
       <section class="container section contact-layout" id="contato" aria-labelledby="contact-title">
         <div class="section-heading" tabindex="-1">
           <p class="eyebrow">Contato</p>
@@ -155,6 +168,7 @@
       </section>
     </div>
 
+<!-- O acesso é ilustrativo e não usa servidor para validar identidades. -->
     <section class="container login-layout" id="entrar" hidden aria-labelledby="login-title">
       <div class="login-intro">
         <p class="eyebrow">Área de suporte</p>
@@ -173,6 +187,7 @@
       </form>
     </section>
 
+<!-- O JavaScript preenche os indicadores calculados a partir de dados fixos. -->
     <section class="container workspace" id="painel" hidden aria-labelledby="dashboard-title">
       <div class="section-heading">
         <p class="eyebrow">Área de suporte</p>
@@ -186,6 +201,7 @@
       </div>
     </section>
 
+<!-- Busca e filtros trabalham com uma lista fixa de chamados no navegador. -->
     <section class="container workspace" id="chamados" hidden aria-labelledby="tickets-title">
       <div class="section-heading">
         <p class="eyebrow">Área de suporte</p>
@@ -212,6 +228,7 @@
       <p class="panel" id="no-tickets" hidden>Nenhum chamado corresponde à busca.</p>
     </section>
 
+<!-- O perfil permite consulta, mas não tem edição. -->
     <section class="container workspace" id="perfil" hidden aria-labelledby="profile-title">
       <div class="section-heading"><p class="eyebrow">Área de suporte</p><h1 id="profile-title" tabindex="-1">Meu perfil</h1></div>
       <div class="panel profile-card">
@@ -224,6 +241,7 @@
       </div>
     </section>
 
+<!-- Controles de acessibilidade também ficam disponíveis na área interna. -->
     <section class="container workspace" id="preferencias" hidden aria-labelledby="settings-title">
       <div class="section-heading"><p class="eyebrow">Área de suporte</p><h1 id="settings-title" tabindex="-1">Preferências de acessibilidade</h1></div>
       <div class="panel settings-panel">
@@ -243,6 +261,7 @@
     </section>
   </main>
 
+<!-- O rodapé agrupa marca, navegação, recursos e links de contato. -->
   <footer class="site-footer" id="public-footer">
     <div class="container footer-grid">
       <div>
@@ -258,6 +277,7 @@
   <noscript><p class="container">Ative o JavaScript para usar os controles do carrossel e acessar a área interna.</p></noscript>
 
   <!-- O modelo guarda a estrutura de um chamado, reutilizada para cada resultado. -->
+<!-- O template serve como molde para criar itens da lista no DOM. -->
   <template id="ticket-template">
     <li class="ticket">
       <div><span class="ticket-id"></span><h2></h2><p></p></div>

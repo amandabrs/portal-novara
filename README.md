@@ -4,10 +4,7 @@ A **Velora** é uma interface de suporte de TI que criei para apresentar uma for
 
 Nesta versão, mantive uma página inicial com carrossel, apresentação de recursos, formulário de contato e uma área interna com painel, chamados e perfil. Os dados são fictícios e servem para mostrar como a interface funciona.
 
-- **[Abrir o site da Velora](https://amandabrs.github.io/velora/)** *(endereço informado anteriormente; publicação ainda não confirmada)*
-- [Ver os arquivos da Velora](https://github.com/amandabrs/portal-novara/tree/velora-simplificada)
-- [Acompanhar os commits dessa versão](https://github.com/amandabrs/portal-novara/commits/velora-simplificada/)
-- [Comparar com a versão anterior (Portal Novara)](https://github.com/amandabrs/portal-novara/compare/main...velora-simplificada)
+- [Abrir o site da Velora](https://amandabrs.github.io/velora/)
 
 ## Como abrir o projeto
 
@@ -118,7 +115,7 @@ Os commits registram as alterações feitas no projeto. Usei mensagens em portug
 
 - **Tecnologias:** HTML5, CSS3 e JavaScript, sem framework front-end.
 - **Versionamento:** Git e GitHub.
-- **Apoio ao desenvolvimento:** ChatGPT/Codex, utilizados para implementação, organização, revisão e explicações do código.
+- **Apoio ao desenvolvimento:** ChatGPT, utilizados para ajudar no desenvolvimento e testes.
 - **Verificação e execução local:** Node.js para verificação de sintaxe, navegador para conferir a interface e Python 3 como opção de servidor local.
 - **Acessibilidade:** [WCAG 2.2 — W3C](https://www.w3.org/TR/WCAG22/) e [MDN — Introdução à acessibilidade](https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Accessibility).
 - **Armazenamento no navegador:** [MDN — Web Storage API](https://developer.mozilla.org/pt-BR/docs/Web/API/Web_Storage_API).

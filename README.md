@@ -4,6 +4,7 @@ A **Velora** é uma interface de suporte de TI que criei para apresentar uma for
 
 Nesta versão, mantive uma página inicial com carrossel, apresentação de recursos, formulário de contato e uma área interna com painel, chamados e perfil. Os dados são fictícios e servem para mostrar como a interface funciona.
 
+- **[Abrir o site da Velora](https://amandabrs.github.io/velora/)** *(endereço informado anteriormente; publicação ainda não confirmada)*
 - [Ver os arquivos da Velora](https://github.com/amandabrs/portal-novara/tree/velora-simplificada)
 - [Acompanhar os commits dessa versão](https://github.com/amandabrs/portal-novara/commits/velora-simplificada/)
 - [Comparar com a versão anterior (Portal Novara)](https://github.com/amandabrs/portal-novara/compare/main...velora-simplificada)

@@ -1,4 +1,5 @@
 /* A leitura e a gravação são opcionais quando o navegador bloqueia o armazenamento. */
+// Recebe a área de armazenamento e a chave; devolve null se a leitura falhar.
 function readStorage(area, key) {
   try {
     return window[area].getItem(key);
@@ -7,6 +8,7 @@ function readStorage(area, key) {
   }
 }
 
+// Tenta salvar uma preferência ou sessão sem interromper o site em caso de erro.
 function writeStorage(area, key, value) {
   try {
     window[area].setItem(key, value);
@@ -16,15 +18,19 @@ function writeStorage(area, key, value) {
 }
 
 /* Acessibilidade: escala na raiz do HTML e tema compartilhado entre as telas. */
+// document.documentElement é a tag html, onde aplicamos tema e escala da fonte.
 const root = document.documentElement;
 const fontButtons = document.querySelectorAll("[data-font]");
 const themeButtons = document.querySelectorAll("[data-theme]");
+// Os tamanhos permitidos formam um array; o botão muda a posição selecionada.
 const fontSizes = [87.5, 100, 112.5, 125, 137.5, 150];
+// matchMedia consulta a preferência de tema do dispositivo.
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 const savedScale = fontSizes.indexOf(Number(readStorage("localStorage", "velora-font")));
 let fontIndex = savedScale < 0 ? 1 : savedScale;
 let chosenTheme = readStorage("localStorage", "velora-theme");
 
+// A função muda o tema, a escala e o estado desativado dos botões de fonte.
 function applyPreferences() {
   const dark = chosenTheme ? chosenTheme === "dark" : systemTheme.matches;
   const scale = fontSizes[fontIndex];
@@ -33,12 +39,14 @@ function applyPreferences() {
   root.style.fontSize = `${scale}%`;
   document.querySelector("#font-scale").textContent = `${scale}%`;
 
-  for (const button of fontButtons) {
+  // Cada controle data-font recebe um ouvinte de clique.
+for (const button of fontButtons) {
     const nextIndex = fontIndex + Number(button.dataset.font);
     button.disabled = nextIndex < 0 || nextIndex >= fontSizes.length;
   }
 
-  for (const button of themeButtons) {
+  // Cada controle data-theme recebe um ouvinte para alternar a aparência.
+for (const button of themeButtons) {
     button.setAttribute("aria-pressed", String(dark));
     button.querySelector(".theme-symbol").textContent = dark ? "☀" : "☾";
   }
@@ -64,17 +72,21 @@ systemTheme.addEventListener("change", applyPreferences);
 applyPreferences();
 
 /* Carrossel: cada mudança atualiza o slide, o indicador e a contagem visível. */
+// Os seletores DOM conectam as partes visuais do carrossel ao JavaScript.
 const home = document.querySelector("#home");
 const carousel = document.querySelector("#carousel");
 const slides = carousel.querySelectorAll(".slide");
 const slideButtons = carousel.querySelectorAll("[data-slide]");
 const rotationButton = document.querySelector("#toggle-rotation");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+// O primeiro slide tem índice 0; os seguintes têm índices 1 e 2.
 let currentSlide = 0;
 let rotationEnabled = !reducedMotion.matches;
 let rotationTimer;
 
+// Exibe um slide por vez e atualiza indicadores, contagem e anúncio acessível.
 function showSlide(index, announce = false) {
+// O operador % faz o índice circular e voltar ao primeiro slide.
   currentSlide = (index + slides.length) % slides.length;
   for (const [position, slide] of slides.entries()) {
     slide.hidden = position !== currentSlide;
@@ -92,7 +104,9 @@ function showSlide(index, announce = false) {
   }
 }
 
+// Agenda a próxima troca apenas quando não há pausa ou interação ativa.
 function scheduleRotation() {
+// Cancela o temporizador anterior para não acumular trocas.
   clearTimeout(rotationTimer);
   if (rotationEnabled && !home.hidden && !document.hidden &&
       !carousel.matches(":hover") && !carousel.contains(document.activeElement)) {
@@ -103,6 +117,7 @@ function scheduleRotation() {
   }
 }
 
+// Atualiza o estado da reprodução e o ícone/descrição do botão.
 function setRotation(enabled) {
   rotationEnabled = enabled;
   rotationButton.setAttribute("aria-label", enabled ? "Pausar carrossel" : "Reproduzir carrossel");
@@ -110,6 +125,7 @@ function setRotation(enabled) {
   scheduleRotation();
 }
 
+// Ao escolher um slide manualmente, a rotação para até ser retomada.
 function selectSlide(index) {
   setRotation(false);
   showSlide(index, true);
@@ -131,6 +147,7 @@ carousel.addEventListener("click", (event) => {
   if (event.target.closest("a")) setRotation(false);
 });
 
+// Setas do teclado também podem navegar entre slides.
 carousel.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
@@ -150,6 +167,7 @@ const contactFeedback = document.querySelector("#contact-feedback");
 const contactName = contactForm.elements.nome;
 const contactMessage = contactForm.elements.mensagem;
 
+// Confere se o nome não está vazio e se a mensagem tem ao menos dez caracteres.
 function validateContact() {
   contactName.setCustomValidity(contactName.value.trim() ? "" : "Informe seu nome.");
   contactMessage.setCustomValidity(contactMessage.value.trim().length >= 10 ? "" : "Escreva pelo menos 10 caracteres na mensagem.");
@@ -160,6 +178,7 @@ contactForm.addEventListener("input", () => {
   contactFeedback.textContent = "";
 });
 
+// preventDefault cancela o envio padrão; apenas validamos os campos.
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
   validateContact();
@@ -170,6 +189,7 @@ contactForm.addEventListener("submit", (event) => {
 contactForm.querySelector('button[type="submit"]').disabled = false;
 
 /* Dados fixos. O painel e os filtros consultam o mesmo array. */
+// Os chamados são exemplos definidos no código, não dados de um servidor.
 const tickets = [
   { id: "VEL-108", title: "Acesso à VPN indisponível", category: "Conectividade", status: "Aberto", priority: "Alta" },
   { id: "VEL-107", title: "Permissão para pasta compartilhada", category: "Acessos", status: "Em andamento", priority: "Média" },
@@ -182,6 +202,7 @@ const tickets = [
 ];
 
 const metrics = document.querySelector("#metrics");
+// filter seleciona os chamados e length contabiliza cada status.
 const metricValues = [
   ["Total de chamados", tickets.length],
   ["Abertos", tickets.filter((ticket) => ticket.status === "Aberto").length],
@@ -189,6 +210,7 @@ const metricValues = [
   ["Resolvidos", tickets.filter((ticket) => ticket.status === "Resolvido").length]
 ];
 
+// createElement constrói os elementos dos indicadores no DOM.
 for (const [label, count] of metricValues) {
   const item = document.createElement("div");
   const term = document.createElement("dt");
@@ -206,10 +228,12 @@ const ticketPriority = document.querySelector("#ticket-priority");
 const ticketList = document.querySelector("#ticket-list");
 const ticketTemplate = document.querySelector("#ticket-template");
 
+// A pesquisa passa para minúsculas e remove os sinais de acentuação.
 function normalizeText(text) {
   return text.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{M}/gu, "").trim();
 }
 
+// Combina busca textual, status e prioridade para exibir os resultados.
 function renderTickets() {
   const query = normalizeText(ticketSearch.value);
   const results = tickets.filter((ticket) => {
@@ -219,8 +243,10 @@ function renderTickets() {
     return searchable.includes(query) && matchesStatus && matchesPriority;
   });
 
+// Limpa a lista antiga antes de apresentar os resultados filtrados.
   ticketList.replaceChildren();
   for (const ticket of results) {
+// cloneNode(true) copia o molde inteiro de um chamado.
     const row = ticketTemplate.content.cloneNode(true);
     row.querySelector(".ticket-id").textContent = ticket.id;
     row.querySelector("h2").textContent = ticket.title;
@@ -242,6 +268,7 @@ ticketPriority.addEventListener("change", renderTickets);
 renderTickets();
 
 /* Navegação pelos fragmentos da URL. A sessão da aba serve ao fluxo de apresentação. */
+// Os nomes correspondem aos fragmentos da URL: #inicio, #contato, etc.
 const publicSections = ["inicio", "recursos", "como-funciona", "contato"];
 const internalPages = ["painel", "chamados", "perfil", "preferencias"];
 const pages = document.querySelectorAll("main > section[id]");
@@ -251,9 +278,12 @@ const footer = document.querySelector("#public-footer");
 const brand = document.querySelector("#brand-link");
 const loginForm = document.querySelector("#login-form");
 const loginFeedback = document.querySelector("#login-feedback");
+// A sessão é apenas visual e local: não constitui autenticação de produção.
 let signedIn = readStorage("sessionStorage", "velora-session") === "active";
 
+// Controla qual seção, menu e rodapé aparece em cada rota.
 function renderPage(moveFocus = false) {
+// slice(1) remove o # da URL e devolve o identificador da seção.
   let route = location.hash.slice(1);
   if (!route) route = signedIn ? "painel" : "inicio";
   if (!signedIn && internalPages.includes(route)) route = "entrar";
@@ -265,6 +295,7 @@ function renderPage(moveFocus = false) {
   }
 
   home.hidden = !publicSections.includes(route);
+// Se o visitante entrou, o menu público some e o interno aparece.
   publicNav.hidden = signedIn;
   internalNav.hidden = !signedIn;
   footer.hidden = signedIn;
@@ -296,6 +327,7 @@ function renderPage(moveFocus = false) {
   scheduleRotation();
 }
 
+// hashchange detecta mudanças de seção sem recarregar o documento.
 window.addEventListener("hashchange", () => renderPage(true));
 document.querySelector(".skip-link").addEventListener("click", (event) => {
   event.preventDefault();
@@ -306,6 +338,7 @@ loginForm.addEventListener("input", () => {
   loginFeedback.textContent = "";
 });
 
+// Este login compara credenciais fixas e só ilustra o fluxo de entrada.
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (loginForm.elements.usuario.value.trim().toLowerCase() !== "visitante" ||
@@ -323,6 +356,7 @@ loginForm.addEventListener("submit", (event) => {
 });
 loginForm.querySelector('button[type="submit"]').disabled = false;
 
+// O logout limpa sessão e filtros e retorna à página inicial.
 document.querySelector("#logout").addEventListener("click", () => {
   signedIn = false;
   writeStorage("sessionStorage", "velora-session", "");

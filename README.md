@@ -2,6 +2,8 @@
 
 A Velora é uma central de suporte de TI para consultar chamados e indicadores de atendimento. A página pública apresenta os recursos e dá acesso a uma área interna com dados fictícios. Esta versão simplificada faz parte do trabalho de Desenvolvimento de Interfaces.
 
+[Abrir a Velora no GitHub Pages](https://amandabrs.github.io/velora/)
+
 ## Como executar
 
 Baixe a branch `velora-simplificada` e abra `index.html` no navegador. Não é preciso instalar pacotes ou gerar arquivos. Se preferir servir a pasta localmente, execute `python -m http.server 8000` com Python 3 e acesse `http://localhost:8000`.

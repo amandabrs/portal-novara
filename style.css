@@ -25,6 +25,7 @@
   --border: #ded6eb;
   --field-border: #8b7d9e;
   --primary: #5830b5;
+  --highlight-bg: #35206b;
   --primary-hover: #43218e;
   --primary-text: #ffffff;
   --accent: #6338b7;
@@ -120,7 +121,7 @@ img { display: block; width: 100%; }
   display: grid;
   place-items: center;
   border-radius: .6rem;
-  background: linear-gradient(145deg, #8655ed, #552bb3 75%);
+  background: var(--highlight-bg);
 }
 
 /* Desenhei o símbolo da Velora com CSS, sem precisar colocar uma imagem. */
@@ -191,10 +192,10 @@ img { display: block; width: 100%; }
 .theme-symbol { font: 800 1.37em/1 system-ui, sans-serif; }
 
 .hero { margin-block-start: 1.4rem; }
-/* Usei um fundo com gradiente pra destacar bem o carrossel. */
+/* Deixei uma cor só aqui. Pra trocar, mudo --highlight-bg lá no começo do CSS. */
 .carousel {
   border-radius: 1.4rem;
-  background: radial-gradient(ellipse at 83% 14%, #6542ad 0%, transparent 48%), linear-gradient(132deg, #211442, #38216e 76%, #4a2e82);
+  background: var(--highlight-bg);
   color: #fff;
   padding: clamp(1rem, 3.25vw, 2.9rem);
   padding-block-end: 1.2rem;
@@ -249,7 +250,7 @@ img { display: block; width: 100%; }
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(150deg, #9f6ef01e, #35226538);
+  background: transparent;
   pointer-events: none;
 }
 
@@ -332,7 +333,7 @@ img { display: block; width: 100%; }
   flex-wrap: wrap;
   gap: 1.2rem;
   padding: clamp(1.25rem, 3.8vw, 3.2rem);
-  background: linear-gradient(118deg, #35206b, #5731a9);
+  background: var(--highlight-bg);
   color: #fff;
   --focus: #e6d7ff;
   border-radius: 1.1rem;
@@ -381,7 +382,7 @@ input::placeholder { color: var(--muted); }
   justify-content: center;
   min-height: 19rem;
   padding: clamp(1.35rem, 5vw, 3rem);
-  background: radial-gradient(ellipse at top right, #6643af, transparent 65%), #302056;
+  background: var(--highlight-bg);
   border-radius: .95rem;
   color: #fff;
 }

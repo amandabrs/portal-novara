@@ -1,26 +1,26 @@
-<!-- Estrutura principal em HTML5; CSS e JavaScript ficam em arquivos separados. -->
+<!-- Separei o HTML do CSS e do JavaScript pra deixar cada parte mais organizada. -->
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-<!-- A viewport adapta a largura de referência às telas de celulares. -->
+<!-- Coloquei essa configuração pra página se ajustar melhor no celular. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Conheça a Velora, uma central de suporte de TI para consultar chamados e acompanhar indicadores.">
   <meta name="theme-color" content="#35206b">
   <title>Velora | Suporte de TI</title>
   <link rel="stylesheet" href="style.css">
-<!-- O defer executa o script quando o HTML já foi analisado. -->
+<!-- Usei defer pra carregar o JavaScript depois que o HTML estiver pronto. -->
   <script src="script.js" defer></script>
 </head>
 <body>
-<!-- Link de salto permite pular o menu pela navegação por teclado. -->
+<!-- Esse link ajuda quem usa o teclado a ir direto pro conteúdo. -->
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" id="brand-link" href="#inicio" aria-label="Velora, início">
         <span class="brand-mark" aria-hidden="true"></span><span>velora</span>
       </a>
-<!-- Este menu apresenta somente as seções públicas do site. -->
+<!-- Aqui deixei só as opções que aparecem antes de entrar no sistema. -->
       <nav class="site-nav" id="public-nav" aria-label="Navegação pública">
         <a href="#inicio" aria-current="location">Início</a>
         <a href="#recursos">Recursos</a>
@@ -28,7 +28,7 @@
         <a href="#contato">Contato</a>
         <a class="button button-small" href="#entrar">Entrar <span aria-hidden="true">↗</span></a>
       </nav>
-<!-- O menu interno começa oculto e aparece após a entrada de apresentação. -->
+<!-- Esse outro menu fica escondido até a pessoa entrar. -->
       <nav class="site-nav" id="internal-nav" aria-label="Área interna" hidden>
         <a href="#painel">Painel</a>
         <a href="#chamados">Chamados</a>
@@ -36,7 +36,7 @@
         <a href="#preferencias">Preferências</a>
         <button class="button button-small" id="logout" type="button">Sair</button>
       </nav>
-<!-- Os atributos data-font e data-theme identificam os controles para o JavaScript. -->
+<!-- Usei data-font e data-theme pra identificar os botões no JavaScript. -->
       <div class="access-tools" role="group" aria-label="Controles de acessibilidade">
         <button type="button" data-font="-1" aria-label="Diminuir tamanho do texto">A−</button>
         <button type="button" data-font="1" aria-label="Aumentar tamanho do texto">A+</button>
@@ -45,13 +45,13 @@
     </div>
   </header>
 
-<!-- A região principal reúne as seções públicas e internas da aplicação. -->
+<!-- Aqui começa o conteúdo principal, com a parte pública e as telas internas. -->
   <main id="conteudo" tabindex="-1">
     <div id="home">
       <h1 class="sr-only">Velora, central de suporte de TI</h1>
-      <!-- Cada slide já existe no HTML. O JavaScript alterna quais ficam visíveis. -->
+      <!-- Deixei os três slides no HTML e controlo qual aparece pelo JavaScript. -->
       <section class="container hero" aria-label="Destaques da Velora">
-<!-- Os slides já estão no HTML; JavaScript altera qual deles fica visível. -->
+<!-- O JavaScript mostra um slide por vez, sem precisar criar outro HTML. -->
         <div class="carousel" id="carousel" role="region" aria-roledescription="carrossel" aria-label="Suporte de TI">
           <div class="slides" id="slides">
             <article class="slide" aria-roledescription="slide" aria-label="1 de 3">
@@ -82,7 +82,7 @@
               <div class="slide-media"><img src="assets/tecnologia.jpg" alt=""></div>
             </article>
           </div>
-<!-- Indicadores, pausa e setas permitem controlar o carrossel manualmente. -->
+<!-- Aqui ficam as bolinhas, a pausa e as setas do carrossel. -->
           <div class="carousel-controls">
             <div class="carousel-dots" role="group" aria-label="Selecionar um slide">
               <button type="button" data-slide="0" aria-label="Slide 1, central de suporte" aria-current="true"></button>
@@ -100,7 +100,7 @@
         </div>
       </section>
 
-<!-- Os artigos apresentam as funcionalidades centrais em cartões semânticos. -->
+<!-- Separei os principais recursos em cartões pra ficar mais fácil de visualizar. -->
       <section class="container section" id="recursos" aria-labelledby="resources-title">
         <div class="section-heading" tabindex="-1">
           <p class="eyebrow">Recursos</p>
@@ -125,7 +125,7 @@
         </div>
       </section>
 
-<!-- A lista ordenada apresenta uma sequência de três etapas. -->
+<!-- Usei uma lista numerada pra mostrar as três etapas de uso. -->
       <section class="section workflow" id="como-funciona" aria-labelledby="workflow-title">
         <div class="container workflow-layout">
           <div class="section-heading" tabindex="-1">
@@ -148,7 +148,7 @@
         </div>
       </div>
 
-<!-- Este formulário apenas valida os campos; não envia mensagens. -->
+<!-- Esse formulário confere o preenchimento, mas não envia a mensagem. -->
       <section class="container section contact-layout" id="contato" aria-labelledby="contact-title">
         <div class="section-heading" tabindex="-1">
           <p class="eyebrow">Contato</p>
@@ -168,7 +168,7 @@
       </section>
     </div>
 
-<!-- O acesso é ilustrativo e não usa servidor para validar identidades. -->
+<!-- Aqui fiz uma entrada simples, só pra mostrar como seria o acesso. -->
     <section class="container login-layout" id="entrar" hidden aria-labelledby="login-title">
       <div class="login-intro">
         <p class="eyebrow">Área de suporte</p>
@@ -187,7 +187,7 @@
       </form>
     </section>
 
-<!-- O JavaScript preenche os indicadores calculados a partir de dados fixos. -->
+<!-- Deixei esse espaço pro JavaScript colocar os números dos chamados. -->
     <section class="container workspace" id="painel" hidden aria-labelledby="dashboard-title">
       <div class="section-heading">
         <p class="eyebrow">Área de suporte</p>
@@ -201,7 +201,7 @@
       </div>
     </section>
 
-<!-- Busca e filtros trabalham com uma lista fixa de chamados no navegador. -->
+<!-- Aqui a pessoa pode pesquisar os chamados e filtrar os resultados. -->
     <section class="container workspace" id="chamados" hidden aria-labelledby="tickets-title">
       <div class="section-heading">
         <p class="eyebrow">Área de suporte</p>
@@ -228,7 +228,7 @@
       <p class="panel" id="no-tickets" hidden>Nenhum chamado corresponde à busca.</p>
     </section>
 
-<!-- O perfil permite consulta, mas não tem edição. -->
+<!-- Deixei o perfil só pra consulta, sem opção de editar. -->
     <section class="container workspace" id="perfil" hidden aria-labelledby="profile-title">
       <div class="section-heading"><p class="eyebrow">Área de suporte</p><h1 id="profile-title" tabindex="-1">Meu perfil</h1></div>
       <div class="panel profile-card">
@@ -241,7 +241,7 @@
       </div>
     </section>
 
-<!-- Controles de acessibilidade também ficam disponíveis na área interna. -->
+<!-- Repeti os ajustes de fonte e tema nas preferências do sistema. -->
     <section class="container workspace" id="preferencias" hidden aria-labelledby="settings-title">
       <div class="section-heading"><p class="eyebrow">Área de suporte</p><h1 id="settings-title" tabindex="-1">Preferências de acessibilidade</h1></div>
       <div class="panel settings-panel">
@@ -261,7 +261,7 @@
     </section>
   </main>
 
-<!-- O rodapé agrupa marca, navegação, recursos e links de contato. -->
+<!-- Organizei o rodapé com informações e links em partes separadas. -->
   <footer class="site-footer" id="public-footer">
     <div class="container footer-grid">
       <div>
@@ -276,8 +276,8 @@
   </footer>
   <noscript><p class="container">Ative o JavaScript para usar os controles do carrossel e acessar a área interna.</p></noscript>
 
-  <!-- O modelo guarda a estrutura de um chamado, reutilizada para cada resultado. -->
-<!-- O template serve como molde para criar itens da lista no DOM. -->
+  <!-- Deixei um modelo pronto pra repetir na lista de chamados. -->
+<!-- O JavaScript copia esse modelo sempre que precisa mostrar um chamado. -->
   <template id="ticket-template">
     <li class="ticket">
       <div><span class="ticket-id"></span><h2></h2><p></p></div>

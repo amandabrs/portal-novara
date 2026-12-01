@@ -28,7 +28,7 @@ Para acessar a parte interna, use estes dados **fictícios**:
 2. **Acessibilidade:** teste os botões **A−**, **A+** e o modo claro/escuro, que ficam no cabeçalho. O ajuste da fonte vai de 87,5% a 150%.
 3. **Contato:** preencha os campos para verificar a validação. O formulário **não envia mensagens**.
 4. **Entrada:** clique em **Entrar** e use o usuário e a senha acima.
-5. **Painel:** visualize os totais calculados a partir dos chamados de exemplo.
+5. **Painel:** visualize os totais, o gráfico de barras por status e os quatro chamados mais recentes, todos montados a partir dos mesmos dados de exemplo.
 6. **Chamados:** pesquise pelo título, número ou categoria e use os filtros de status e prioridade.
 7. **Perfil e preferências:** consulte o perfil de exemplo e ajuste a aparência da página.
 8. **Saída:** clique em **Sair** para voltar à página inicial.
@@ -60,6 +60,8 @@ O menu público aparece antes da entrada. Depois, a interface passa a mostrar **
 
 Os oito chamados são objetos de exemplo dentro do array `tickets`, no `script.js`. Usei `filter()` para contar chamados por status e para combinar pesquisa por texto, status e prioridade.
 
+No painel, também usei os mesmos dados para montar um **gráfico de barras feito com CSS** e uma lista com os **quatro primeiros chamados**. Assim, não precisei instalar biblioteca de gráficos nem repetir os registros.
+
 A função `renderTickets()` atualiza os resultados na tela. Para montar cada item, ela copia o elemento `template` que está no HTML. A pesquisa ignora diferenças entre letras maiúsculas, minúsculas e acentos.
 
 ### Tema e tamanho da fonte
@@ -75,6 +77,8 @@ Usei os atributos `required`, `type="email"` e limites de caracteres no HTML. A 
 ## Cores, responsividade e acessibilidade
 
 Escolhi o **roxo** como cor principal para destacar botões, links importantes e o carrossel. Combinei fundos claros com textos escuros para facilitar a leitura. No modo escuro, utilizei fundos em tons profundos de roxo e textos claros.
+
+Voltei a usar um **gradiente roxo** nos destaques da página. Também acrescentei efeitos leves quando passo o mouse sobre botões, cartões, chamados e imagens. Esses movimentos foram feitos apenas com CSS (`:hover`, `transform` e `transition`) e ficam desativados para quem prefere reduzir animações.
 
 Algumas cores definidas no CSS:
 

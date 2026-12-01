@@ -222,6 +222,55 @@ for (const [label, count] of metricValues) {
   metrics.append(item);
 }
 
+// Aqui monto o gráfico usando os mesmos números do painel, sem biblioteca extra.
+const statusChart = document.querySelector("#status-chart");
+const chartData = metricValues.slice(1);
+const largestCount = Math.max(...chartData.map((item) => item[1]), 1);
+
+for (const [status, count] of chartData) {
+  const item = document.createElement("div");
+  item.className = "status-chart-item";
+
+  const label = document.createElement("div");
+  label.className = "status-chart-label";
+  const name = document.createElement("span");
+  name.textContent = status;
+  const number = document.createElement("strong");
+  number.textContent = count;
+  label.append(name, number);
+
+  const track = document.createElement("div");
+  track.className = "status-chart-track";
+  const bar = document.createElement("div");
+  bar.className = "status-chart-bar";
+  // A maior barra ocupa 100%; as outras ficam proporcionais a ela.
+  bar.style.width = `${(count / largestCount) * 100}%`;
+  track.append(bar);
+  item.append(label, track);
+  statusChart.append(item);
+}
+
+// Mostro os quatro primeiros chamados, aproveitando a ordem do array que já existe.
+const recentTickets = document.querySelector("#recent-tickets");
+for (const ticket of tickets.slice(0, 4)) {
+  const row = document.createElement("li");
+  row.className = "recent-ticket";
+  const info = document.createElement("div");
+  info.className = "recent-ticket-info";
+  const code = document.createElement("span");
+  code.className = "recent-ticket-id";
+  code.textContent = ticket.id;
+  const title = document.createElement("span");
+  title.className = "recent-ticket-title";
+  title.textContent = ticket.title;
+  const status = document.createElement("span");
+  status.className = "recent-ticket-status";
+  status.textContent = ticket.status;
+  info.append(code, title);
+  row.append(info, status);
+  recentTickets.append(row);
+}
+
 const ticketSearch = document.querySelector("#ticket-search");
 const ticketStatus = document.querySelector("#ticket-status");
 const ticketPriority = document.querySelector("#ticket-priority");

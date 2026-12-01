@@ -1,65 +1,38 @@
-# Portal Novara
+# Velora
 
-Central demonstrativa de chamados da Novara TI, desenvolvida em HTML, CSS e JavaScript para a disciplina Desenvolvimento de Interfaces. A aplicação estática reúne apresentação, login, fila de chamados, relatórios e área de perfil.
+A Velora é uma central de suporte de TI para consultar chamados e indicadores de atendimento. A página pública apresenta os recursos e dá acesso a uma área interna com dados fictícios. Esta versão simplificada faz parte do trabalho de Desenvolvimento de Interfaces.
 
-- [Abrir o Portal Novara](https://amandabrs.github.io/portal-novara/)
+## Como executar
 
-## Roteiro de demonstração
+Baixe a branch `velora-simplificada` e abra `index.html` no navegador. Não é preciso instalar pacotes ou gerar arquivos. Se preferir servir a pasta localmente, execute `python -m http.server 8000` com Python 3 e acesse `http://localhost:8000`.
 
-Abra **Entrar** e use um dos perfis fictícios abaixo. Os três usam a senha fictícia `NovaraDemo123`.
+Selecione **Entrar** e use a conta de apresentação.
 
-| Perfil | E-mail |
-|---|---|
-| Administrador | `admin@novarati.com` |
-| Técnica de TI | `tecnico@novarati.com` |
-| Colaboradora | `marina@novarati.com` |
+- Usuário: `visitante`
+- Senha: `Velora123`
 
-1. No perfil **Administrador**, acesse **Equipe → Convidar**. Informe um nome e um endereço de teste no domínio `@novarati.com` e selecione **Criar convite**.
-2. Use **Abrir convite** ou copie o link e abra no mesmo navegador. Preencha o nome, o telefone e ramal opcionais e uma senha fictícia. Confirme a senha e conclua o cadastro.
-3. Use o e-mail do convite e a senha criada na tela de **Entrar**. Registre um chamado como colaborador. Depois clique em **Sair da conta** e entre como técnica para responder e atualizar o status.
-4. Retorne ao perfil do colaborador pelo login e abra o chamado para ver a resposta. Em **Meu perfil**, teste a edição de dados e foto. Em **Acessibilidade**, alterne o tema e ajuste o tamanho do texto.
-5. Na **Apresentação**, use os botões do carrossel e teste a validação do formulário de **Contato**.
+## Tecnologias e arquivos
 
-Endereços de login de cadastros antigos são ajustados para `@novarati.com`. Consulte a área **Equipe** para ver o novo endereço. A senha e os dados do perfil continuam vinculados à mesma conta.
+- **HTML5 · `index.html`** organiza a navegação, os três slides, os formulários, as telas internas e o rodapé. O elemento `template` define o HTML de cada item da lista de chamados.
+- **CSS3 · `style.css`** define as variáveis de cor usadas pelos dois temas. Flexbox, Grid e as consultas de mídia ajustam o layout à largura da tela. A maioria dos espaçamentos e textos usa `rem`, unidade relativa ao tamanho definido no elemento raiz.
+- **JavaScript puro · `script.js`** conecta as telas e os eventos ao DOM. O array `tickets` contém os dados fixos. O mesmo array alimenta os indicadores e a busca.
+- **`assets/`** reúne as três fotos do carrossel, a fonte Manrope e os ícones Material Symbols Rounded, com as atribuições e licenças disponíveis localmente.
 
-O convite pode ser usado uma vez e vale 24 horas no navegador em que foi criado. Escolha **Gerar novo link** para convites vencidos ou perfis da versão anterior que ainda precisam criar a senha. O portal simula os papéis de acesso. Use apenas dados e senhas fictícios. A aplicação não envia e-mails, não possui autenticação de produção e não sincroniza dados entre dispositivos.
+## Como os recursos funcionam
 
-## Como o site foi construído
+- **Carrossel.** `showSlide()` alterna o atributo `hidden` dos slides. `scheduleRotation()` usa um temporizador de cinco segundos. A rotação pausa enquanto o ponteiro ou o foco está no carrossel e ao ocultar a aba. O uso de setas ou indicadores interrompe a rotação até que a pessoa selecione reproduzir. A preferência por movimento reduzido inicia a rotação pausada.
+- **Navegação.** `renderPage()` lê o trecho da URL depois de `#`, exibe a seção correspondente e move o foco após a navegação. O acesso às telas internas depende da sessão local de apresentação.
+- **Chamados.** `renderTickets()` usa `filter()` para combinar busca por número, título ou categoria com status e prioridade. A busca ignora maiúsculas e acentos.
+- **Acessibilidade.** `applyPreferences()` muda o tamanho de fonte da raiz e o atributo `data-theme`. O CSS propaga essas escolhas pela interface. O navegador guarda as preferências quando permite armazenamento local.
+- **Contato.** O formulário usa as restrições do HTML e a função `validateContact()` para conferir o preenchimento. A confirmação informa que a mensagem não foi enviada.
 
-1. **Estrutura e navegação.** O `index.html` estabelece cabeçalho, menu lateral, regiões de conteúdo, diálogos e rodapé. As rotas de fragmento permitem abrir uma área ou um convite por link no GitHub Pages.
-2. **Identidade visual.** O `styles.css` centraliza a paleta em variáveis e usa Grid e Flexbox para organizar cartões, gráficos e formulários. A fonte Manrope e os ícones são servidos localmente.
-3. **Fila de atendimento.** O `data.js` prepara chamados fictícios, filtra a fila e calcula a atividade por dia. O `app.js` monta os painéis e gerencia atualização de status, respostas, perfis e preferências.
-4. **Interface pública.** O `public.js` monta apresentação, carrossel manual, cartões explicativos, contato e formulários de acesso. As fotografias e licenças ficam em `assets/`.
-5. **Cadastro de demonstração.** O administrador gera um endereço com um identificador aleatório. Ao concluir o cadastro, a aplicação guarda uma derivação da senha fictícia, com salt individual e PBKDF2 via Web Crypto, para conferir o próximo login. O navegador guarda o estado da conta e os dados do projeto em `localStorage` e a sessão da aba em `sessionStorage`. O acesso e os papéis são controles locais de demonstração.
-6. **Publicação.** A branch `main` registra as alterações em commits. O GitHub Pages serve a pasta `/ (root)` do repositório, sem etapa de build.
+## Limitações
 
-## Paleta e análise de contraste
+O acesso de apresentação é conferido pelo JavaScript do navegador e vale para a aba. Ele ilustra o fluxo de entrada e saída. A conta e os chamados são fictícios, armazenados como dados fixos no código. O perfil é somente para leitura. O projeto funciona sem servidor de aplicação, banco de dados, serviço de autenticação ou serviço de mensagens. Use dados fictícios ao experimentar o formulário de contato.
 
-O roxo destaca ações e liga a interface à marca Novara. O fundo claro e a navegação escura estabelecem uma hierarquia entre o conteúdo e o menu. Verde e âmbar identificam, respectivamente, chamados resolvidos e em andamento. O nome do status aparece junto da cor.
+## Ferramentas de apoio e créditos
 
-Contrastes calculados pela fórmula de luminância relativa da WCAG 2.2. Os pares de texto abaixo superam 4,5:1 para texto de tamanho normal. As bordas dos campos superam 3:1 contra a superfície adjacente. As medições se aplicam aos pares listados.
-
-| Uso | Primeiro plano | Fundo | Contraste |
-|---|---|---|---|
-| Texto principal claro | `#1e1c31` | `#ffffff` | 16,59:1 |
-| Texto secundário claro | `#625f76` | `#ffffff` | 6,14:1 |
-| Botão principal claro | `#ffffff` | `#5434c4` | 7,88:1 |
-| Navegação lateral | `#c1bed5` | `#1c1a30` | 9,35:1 |
-| Texto principal escuro | `#f2efff` | `#222133` | 13,92:1 |
-| Texto secundário escuro | `#bfbbd2` | `#222133` | 8,44:1 |
-| Botão principal escuro | `#ffffff` | `#6742d7` | 6,29:1 |
-| Borda de campo clara | `#8b869e` | `#ffffff` | 3,50:1 |
-| Borda de campo escura | `#858099` | `#222133` | 4,16:1 |
-
-A interface inclui foco visível, atalho para pular ao conteúdo, formulários com rótulos, carrossel com acionamento manual e ampliação de texto até 150% nas preferências. Esta análise é pontual. A avaliação de conformidade completa depende de testes adicionais com teclado, ampliação e tecnologias assistivas.
-
-## Ferramentas e referências
-
-- HTML, CSS e JavaScript sem framework. Git e GitHub para versionamento. GitHub Pages para hospedagem.
-- ChatGPT/Codex para apoio na implementação, revisão de código e testes.
-- Node.js para verificação de sintaxe, jsdom para testes de interação e Python para servir arquivos localmente.
-- [W3C — WCAG 2.2](https://www.w3.org/TR/WCAG22/) e [Understanding Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
-- [MDN — Web Storage API](https://developer.mozilla.org/pt-BR/docs/Web/API/Web_Storage_API) e [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API).
-- [GitHub Docs — origem de publicação do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+- Git e GitHub para versionamento. ChatGPT/Codex para apoio na implementação, revisão e verificação.
+- Node.js para conferir a sintaxe do JavaScript e Google Chrome para verificar a interface e os fluxos.
 - Fotografias ilustrativas do Pexels, sob a [licença Pexels](https://www.pexels.com/license/). [Equipe](https://www.pexels.com/photo/3184292/), [atendimento](https://www.pexels.com/photo/3769146/) e [tecnologia](https://www.pexels.com/photo/3861969/).
-- As licenças da fonte Manrope e dos ícones Material Symbols Rounded estão em `assets/`.
+- Licenças da fonte Manrope e dos ícones Material Symbols Rounded na pasta `assets/`.

@@ -195,8 +195,30 @@
         <p>Visão geral dos chamados ilustrativos da Velora.</p>
       </div>
       <dl class="metric-grid" id="metrics"></dl>
+
+      <!-- Coloquei o gráfico e os últimos chamados juntos pra aproveitar melhor o espaço do painel. -->
+      <div class="dashboard-details">
+        <section class="panel dashboard-card" aria-labelledby="chart-title">
+          <div class="dashboard-card-heading">
+            <h2 id="chart-title">Chamados por status</h2>
+            <p>Veja como os chamados estão distribuídos.</p>
+          </div>
+          <!-- As barras são preenchidas pelo JavaScript com os mesmos dados dos indicadores. -->
+          <div id="status-chart" class="status-chart" role="group" aria-label="Quantidade de chamados por status"></div>
+        </section>
+
+        <section class="panel dashboard-card" aria-labelledby="recent-title">
+          <div class="dashboard-card-heading">
+            <h2 id="recent-title">Últimos chamados</h2>
+            <p>Confira as solicitações mais recentes da lista.</p>
+          </div>
+          <!-- Mostro apenas alguns exemplos; a lista completa fica em Chamados. -->
+          <ul id="recent-tickets" class="recent-tickets" aria-label="Chamados recentes"></ul>
+        </section>
+      </div>
+
       <div class="panel dashboard-link">
-        <div><h2>Central de chamados</h2><p>Consulte os detalhes de cada solicitação na lista.</p></div>
+        <div><h2>Central de chamados</h2><p>Pesquise e filtre as solicitações na lista completa.</p></div>
         <a class="button" href="#chamados">Ver chamados <span aria-hidden="true">→</span></a>
       </div>
     </section>

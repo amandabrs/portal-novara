@@ -1,5 +1,5 @@
-/* Fonte e ícones locais, incluindo as licenças na pasta assets. */
-/* A fonte é carregada localmente por @font-face, sem serviço externo. */
+/* Coloquei as fontes na pasta assets pra não depender de um site externo. */
+/* Usei @font-face pra carregar a fonte que está dentro do projeto. */
 @font-face {
   font-family: Manrope;
   src: url("assets/manrope.woff2") format("woff2");
@@ -13,8 +13,8 @@
   font-display: block;
 }
 
-/* O JavaScript muda o tema na raiz. O restante da página usa estas variáveis. */
-/* As propriedades --nome funcionam como variáveis de cores e efeitos. */
+/* Concentrei as cores aqui pra conseguir mudar o visual sem procurar uma por uma. */
+/* Esses nomes com -- são variáveis que reutilizo nas outras regras do CSS. */
 :root {
   color-scheme: light;
   --background: #f9f8fc;
@@ -33,7 +33,7 @@
   --shadow: 0 1rem 2.5rem #2113400b;
 }
 
-/* O JavaScript ativa esta paleta quando define data-theme="dark" na raiz. */
+/* Quando ativo o modo escuro, essas cores entram no lugar das cores claras. */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --background: #161222;
@@ -52,9 +52,9 @@
   --shadow: 0 1rem 2.5rem #0003;
 }
 
-/* border-box inclui borda e padding no tamanho total dos elementos. */
+/* Com border-box, o tamanho do elemento já considera borda e espaçamento interno. */
 *, *::before, *::after { box-sizing: border-box; }
-/* hidden mantém seções e slides ocultos mesmo quando usam flex ou grid. */
+/* Essa regra garante que as partes escondidas não apareçam por causa do layout. */
 [hidden] { display: none !important; }
 
 body {
@@ -74,9 +74,9 @@ button:disabled { cursor: default; }
 img { display: block; width: 100%; }
 :focus-visible { outline: .16rem solid var(--focus); outline-offset: .22rem; }
 
-/* O container limita a largura do conteúdo e o centraliza horizontalmente. */
+/* Limitei a largura do conteúdo e deixei tudo centralizado na página. */
 .container { width: min(100% - 3rem, 78rem); margin-inline: auto; }
-/* Conteúdo útil aos leitores de tela pode ficar visualmente oculto. */
+/* Uso essa classe quando o texto precisa ser lido por acessibilidade, mas não aparecer na tela. */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -87,7 +87,7 @@ img { display: block; width: 100%; }
   white-space: nowrap;
 }
 
-/* O link de salto fica fora da tela até receber foco do teclado. */
+/* Esse link só aparece quando a pessoa chega nele usando o teclado. */
 .skip-link {
   position: fixed;
   z-index: 5;
@@ -102,7 +102,7 @@ img { display: block; width: 100%; }
 .skip-link:focus { translate: none; }
 
 .site-header { background: var(--surface); border-block-end: 1px solid var(--border); }
-/* Flexbox alinha marca, menu e botões, permitindo que quebrem linhas. */
+/* Usei Flexbox pra alinhar a logo, o menu e os botões do topo. */
 .header-inner {
   min-height: 5rem;
   display: flex;
@@ -123,7 +123,7 @@ img { display: block; width: 100%; }
   background: linear-gradient(145deg, #8655ed, #552bb3 75%);
 }
 
-/* O símbolo da Velora é desenhado com CSS e clip-path. */
+/* Desenhei o símbolo da Velora com CSS, sem precisar colocar uma imagem. */
 .brand-mark::before {
   content: "";
   width: 1.14rem;
@@ -161,7 +161,7 @@ img { display: block; width: 100%; }
 .button-outline { background: var(--surface); color: var(--text); border-color: var(--field-border); }
 .button-outline:hover { background: var(--surface-soft); }
 
-/* O grupo reúne controles de fonte e aparência com espaçamento consistente. */
+/* Deixei os botões de fonte e tema juntinhos no cabeçalho. */
 .access-tools {
   flex: none;
   display: inline-flex;
@@ -191,7 +191,7 @@ img { display: block; width: 100%; }
 .theme-symbol { font: 800 1.37em/1 system-ui, sans-serif; }
 
 .hero { margin-block-start: 1.4rem; }
-/* A composição de gradientes cria o fundo de destaque do carrossel. */
+/* Usei um fundo com gradiente pra destacar bem o carrossel. */
 .carousel {
   border-radius: 1.4rem;
   background: radial-gradient(ellipse at 83% 14%, #6542ad 0%, transparent 48%), linear-gradient(132deg, #211442, #38216e 76%, #4a2e82);
@@ -202,8 +202,8 @@ img { display: block; width: 100%; }
   --focus: #e6d7ff;
 }
 
-/* A imagem acompanha a altura do texto nas telas largas. */
-.slides, /* Grid coloca texto e imagem em duas colunas nas telas largas. */
+/* Nas telas grandes, a imagem acompanha a altura do texto. */
+.slides, /* Dividi o slide em duas partes com Grid: texto de um lado e imagem do outro. */
 .slide { display: grid; }
 .slide {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
@@ -243,7 +243,7 @@ img { display: block; width: 100%; }
   background: #6949a3;
 }
 
-/* object-fit: cover preenche a moldura sem deformar a fotografia. */
+/* Usei cover pra imagem preencher o espaço sem ficar esticada. */
 .slide-media img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center; }
 .slide-media::after {
   content: "";
@@ -275,7 +275,7 @@ img { display: block; width: 100%; }
 
 .carousel-dots button { width: 1.55rem; min-height: 2.55rem; border: 0; }
 .carousel-dots button::before { content: ""; width: .5rem; height: .5rem; border-radius: 99px; background: #c7afea; }
-/* O indicador ativo muda de formato para indicar o slide atual. */
+/* A bolinha do slide atual fica maior pra mostrar onde a pessoa está. */
 .carousel-dots button[aria-current]::before { width: 1.18rem; background: #fff; }
 .carousel-dots button:hover::before { background: #fff; }
 .carousel-actions { margin-inline-start: auto; }
@@ -287,7 +287,7 @@ img { display: block; width: 100%; }
 .section-heading { max-width: 37rem; }
 .section-heading h1, .section-heading h2 { margin-block: .42rem .55rem; font-size: clamp(1.85rem, 2.6vw + .65rem, 3.05rem); }
 .section-heading > p:not(.eyebrow), .feature-card p, .steps p, .panel p { color: var(--muted); }
-/* auto-fit cria colunas de cartões conforme o espaço disponível. */
+/* O auto-fit deixa os cartões se organizarem de acordo com o espaço disponível. */
 .card-grid, .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-block-start: 1.55rem; }
 .feature-card, .panel, .metric, .ticket {
   padding: clamp(1rem, 2.25vw, 1.75rem);
@@ -303,7 +303,7 @@ img { display: block; width: 100%; }
 .icon { font: 400 1.35rem/1 Symbols; letter-spacing: normal; font-feature-settings: "liga"; }
 .workflow { background: var(--surface-soft); }
 .workflow-layout, .contact-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 1.5rem clamp(1.5rem, 8vw, 7rem); }
-/* Contadores CSS numeram automaticamente as etapas do fluxo. */
+/* Usei um contador do CSS pra numerar as etapas automaticamente. */
 .steps { list-style: none; margin: 0; padding: 0; counter-reset: etapa; }
 .steps li { position: relative; counter-increment: etapa; padding: .8rem 0 1.1rem 3.2rem; }
 .steps li + li { border-block-start: 1px solid var(--border); }
@@ -340,7 +340,7 @@ img { display: block; width: 100%; }
 
 .cta h2 { font-size: clamp(1.45rem, 2vw + .6rem, 2.5rem); margin-bottom: .45rem; }
 .cta p { color: #f0e6ff; }
-/* Grid organiza os campos e avisos dos formulários verticalmente. */
+/* Organizei os campos dos formulários um abaixo do outro usando Grid. */
 .form-stack { display: grid; gap: .85rem; min-width: 0; }
 .form-pair { display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
 label { display: grid; gap: .34rem; font-size: .88rem; font-weight: 800; min-width: 0; }
@@ -362,9 +362,9 @@ input::placeholder { color: var(--muted); }
 .form-feedback { font-size: .9rem; font-weight: 700; }
 .panel .form-feedback.error { color: var(--error); }
 
-/* O rodapé mantém fundo institucional escuro e contraste próprio. */
+/* Deixei o rodapé escuro pra destacar o final da página. */
 .site-footer { background: #1c132f; color: #faf5ff; padding-block: 2.75rem 1rem; --focus: #e6d7ff; }
-/* Grid divide o rodapé em colunas que se reorganizam nas media queries. */
+/* Organizei o rodapé em colunas, que mudam quando a tela fica menor. */
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; }
 .footer-grid h2 { font-size: .95rem; letter-spacing: normal; margin: .4rem 0 .65rem; }
 .footer-grid p, .footer-grid a:not(.brand), .footer-bottom { color: #ded1ee; font-size: .88rem; }
@@ -373,7 +373,7 @@ input::placeholder { color: var(--muted); }
 .footer-grid a:not(.brand):hover { color: #fff; text-decoration: underline; }
 .footer-bottom { border-block-start: 1px solid #59496c; margin-block-start: 2rem; padding-block-start: .85rem; }
 
-/* A área interna usa a mesma paleta, tipografia e componentes da página pública. */
+/* Reaproveitei as mesmas cores e fontes na parte interna do site. */
 .login-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: stretch; gap: 1rem; max-width: 57rem; padding-block: clamp(1.5rem, 7vw, 5rem); }
 .login-intro {
   display: flex;
@@ -392,7 +392,7 @@ input::placeholder { color: var(--muted); }
 .login-form strong { color: var(--text); }
 .workspace { padding-block: clamp(1.5rem, 5vw, 4rem); }
 .metric-grid { margin-block: 1.5rem; }
-/* A métrica criada por JavaScript ganha borda e cor definidas no CSS. */
+/* Aqui defini o visual dos números que o JavaScript coloca no painel. */
 .metric { border-block-start: .22rem solid var(--accent); }
 .metric dt { color: var(--muted); font-size: .88rem; font-weight: 800; }
 .metric dd { color: var(--accent); font-size: 2.1rem; font-weight: 800; line-height: 1.25; }
@@ -418,7 +418,7 @@ input::placeholder { color: var(--muted); }
 .profile-card dt { font-weight: 800; }
 .setting + .setting { border-block-start: 1px solid var(--border); margin-block-start: 1rem; padding-block-start: 1rem; }
 
-/* A navegação quebra em duas linhas e as áreas lado a lado viram uma coluna. */
+/* Quando a tela fica pequena, faço as áreas lado a lado ficarem uma embaixo da outra. */
 @media (max-width: 63em) {
   .site-nav { order: 3; flex-basis: 100%; justify-content: flex-start; }
   .header-inner { gap: .45rem 1rem; }

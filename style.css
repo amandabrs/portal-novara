@@ -25,7 +25,7 @@
   --border: #ded6eb;
   --field-border: #8b7d9e;
   --primary: #5830b5;
-  --highlight-bg: #35206b;
+  --highlight-bg: linear-gradient(132deg, #211442 0%, #38216e 58%, #6540ad 100%);
   --primary-hover: #43218e;
   --primary-text: #ffffff;
   --accent: #6338b7;
@@ -192,7 +192,7 @@ img { display: block; width: 100%; }
 .theme-symbol { font: 800 1.37em/1 system-ui, sans-serif; }
 
 .hero { margin-block-start: 1.4rem; }
-/* Deixei uma cor só aqui. Pra trocar, mudo --highlight-bg lá no começo do CSS. */
+/* Voltei com o gradiente roxo. Se eu quiser mudar as cores, mexo em --highlight-bg lá em cima. */
 .carousel {
   border-radius: 1.4rem;
   background: var(--highlight-bg);
@@ -400,6 +400,35 @@ input::placeholder { color: var(--muted); }
 .dashboard-link, .setting { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.15rem; }
 .dashboard-link h2, .setting h2 { font-size: 1.18rem; margin-block-end: .3rem; }
 
+/* Deixei o gráfico e os últimos chamados lado a lado no computador e empilhados no celular. */
+.dashboard-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-end: 1.3rem;
+}
+.dashboard-card { min-width: 0; }
+.dashboard-card-heading { margin-block-end: 1.35rem; }
+.dashboard-card-heading h2 { font-size: 1.2rem; margin-block-end: .35rem; }
+.dashboard-card-heading p { font-size: .9rem; color: var(--muted); }
+
+/* Fiz as barras com CSS, sem precisar instalar uma biblioteca de gráficos. */
+.status-chart { display: grid; gap: 1.15rem; }
+.status-chart-item { display: grid; gap: .48rem; }
+.status-chart-label { display: flex; justify-content: space-between; gap: .75rem; font-size: .88rem; }
+.status-chart-label strong { color: var(--accent); }
+.status-chart-track { width: 100%; height: .75rem; border-radius: 999px; background: var(--surface-soft); overflow: hidden; }
+.status-chart-bar { height: 100%; border-radius: inherit; background: var(--accent); }
+
+/* Os últimos chamados são só uma listinha resumida dos dados que já tenho. */
+.recent-tickets { list-style: none; padding: 0; margin: 0; }
+.recent-ticket { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; padding-block: .75rem; }
+.recent-ticket + .recent-ticket { border-block-start: 1px solid var(--border); }
+.recent-ticket-info { min-width: 0; }
+.recent-ticket-id { display: block; font-size: .75rem; font-weight: 800; color: var(--accent); margin-block-end: .22rem; }
+.recent-ticket-title { display: block; font-size: .9rem; font-weight: 800; line-height: 1.45; }
+.recent-ticket-status { flex: none; padding: .25rem .55rem; border-radius: 999px; background: var(--surface-soft); color: var(--accent); font-size: .72rem; font-weight: 800; }
+
 .filters { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: .8rem; margin-block: 1.5rem .85rem; }
 #ticket-count { color: var(--muted); margin-block-end: .75rem; }
 .ticket-list { display: grid; gap: .65rem; padding: 0; margin: 0; list-style: none; }
@@ -432,6 +461,7 @@ input::placeholder { color: var(--muted); }
   .slide, .workflow-layout, .contact-layout, .login-layout { grid-template-columns: minmax(0, 1fr); }
   .slide-copy { padding-block: .7rem 0; }
   .slide-media { min-height: 0; height: clamp(10rem, 49vw, 19rem); }
+  .dashboard-details { grid-template-columns: minmax(0, 1fr); }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-nav { gap: .1rem .8rem; }
   .filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
@@ -443,6 +473,41 @@ input::placeholder { color: var(--muted); }
   .carousel-actions { margin-inline-start: 0; }
 }
 
+/* Deixei os movimentos só pra quem usa mouse e não pediu redução de animações. */
+/* Os efeitos são só CSS: hover identifica quando passo o mouse em cima. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button, .feature-card, .metric, .dashboard-card, .recent-ticket,
+  .ticket, .site-nav a:not(.button), .carousel-actions button,
+  .carousel-dots button, .access-tools button, .slide-media img {
+    transition: transform .22s ease, box-shadow .22s ease, background-color .22s ease,
+                border-color .22s ease, color .22s ease, opacity .22s ease;
+  }
+
+  /* Os cartões sobem um pouquinho quando o mouse passa por cima. */
+  .feature-card:hover, .metric:hover, .dashboard-card:hover, .ticket:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 1.25rem 2rem #21134019;
+    border-color: var(--accent);
+  }
+
+  /* Nos botões, o movimento é menor pra não atrapalhar os cliques. */
+  .button:hover:not(:disabled) { transform: translateY(-2px); }
+  .button:active:not(:disabled) { transform: translateY(0); }
+
+  .recent-ticket:hover {
+    background: var(--surface-soft);
+    border-radius: .5rem;
+  }
+
+  .carousel-actions button:hover, .access-tools button:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .slide-media:hover img { transform: scale(1.035); }
+  .site-nav a:not(.button):hover { transform: translateY(-1px); }
+}
+
+/* Mantive a animação leve na troca de slides para quem permite movimento. */
 @media (prefers-reduced-motion: no-preference) {
   .slide:not([hidden]) { animation: slide-in .29s ease-out; }
   @keyframes slide-in {

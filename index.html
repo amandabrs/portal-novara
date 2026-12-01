@@ -1,101 +1,268 @@
 <!doctype html>
 <html lang="pt-BR">
-<!-- Configurações do documento: idioma, adaptação a celulares, estilos e scripts. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portal Novara, central de chamados de TI.">
-  <meta name="theme-color" content="#18172b">
-  <title>Visão geral · Portal Novara</title>
-  <!-- CSS separado para aparência. O parâmetro ?v ajuda a renovar arquivos em cache. -->
-  <link rel="stylesheet" href="styles.css?v=2.4">
-  <link rel="stylesheet" href="styles.css?v=2.4">
-  <!-- data.js define dados e regras; public.js monta a apresentação/login; app.js controla o painel e as ações. -->
-  <!-- defer executa os scripts após o HTML ser interpretado, respeitando esta ordem. -->
-  <script src="data.js?v=2.4" defer></script>
-  <script src="public.js?v=2.4" defer></script>
-  <script src="app.js?v=2.4.1" defer></script>
+  <meta name="description" content="Conheça a Velora, uma central de suporte de TI para consultar chamados e acompanhar indicadores.">
+  <meta name="theme-color" content="#35206b">
+  <title>Velora | Suporte de TI</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Acessibilidade: permite pular o menu usando o teclado e chegar ao conteúdo principal. -->
-  <a class="skip" id="skip-link" href="#public-main">Pular para o conteúdo</a>
-  <!-- Área pública (apresentação, contato e login): o public.js insere seu conteúdo em public-main. -->
-  <div id="public-shell">
-    <!-- Cabeçalho da apresentação: identidade Novara, links de recursos/contato e entrada. -->
-    <header class="public-header">
-    <header class="public-header">
-      <a class="brand" href="#apresentacao">
-        <span class="brand-mark"><span class="icon" aria-hidden="true">workspaces</span></span>
-        <span>Portal Novara<small>Novara TI</small></span>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" id="brand-link" href="#inicio" aria-label="Velora, início">
+        <span class="brand-mark" aria-hidden="true"></span><span>velora</span>
       </a>
-      <nav aria-label="Navegação do site">
+      <nav class="site-nav" id="public-nav" aria-label="Navegação pública">
+        <a href="#inicio" aria-current="location">Início</a>
         <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
         <a href="#contato">Contato</a>
-        <a class="button primary" id="public-entry" href="#entrar">Entrar</a>
+        <a class="button button-small" href="#entrar">Entrar <span aria-hidden="true">↗</span></a>
       </nav>
-    </header>
-    <main class="public-main" id="public-main" tabindex="-1"></main>
-  </div>
-  <!-- Área interna: começa oculta. O app.js controla o acesso demonstrativo e monta cada tela em #main. -->
-  <div class="app-shell" id="app-shell" hidden>
-    <!-- Menu lateral: os links com data-nav identificam a seção que deve aparecer. -->
-    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
-      <a class="brand" href="#inicio" data-nav="dashboard">
-        <span class="brand-mark"><span class="icon" aria-hidden="true">workspaces</span></span>
-        <span>Portal <span class="brand-light">Novara</span><small>Novara TI</small></span>
-      </a>
-      <!-- aria-label nomeia o menu para leitores de tela. data-nav informa ao JS qual tela abrir. -->
-      <nav aria-label="Navegação principal">
-      <nav aria-label="Navegação principal">
-        <div class="nav-label">ÁREA DE TRABALHO</div>
-        <a class="nav-link" href="#inicio" data-nav="dashboard" aria-current="page"><span class="icon" aria-hidden="true">grid_view</span>Visão geral</a>
-        <a class="nav-link" href="#chamados" data-nav="tickets"><span class="icon" aria-hidden="true">confirmation_number</span>Chamados <span class="nav-count" id="nav-count"></span></a>
-        <a class="nav-link" href="#relatorios" data-nav="reports"><span class="icon" aria-hidden="true">bar_chart</span>Relatórios</a>
-        <div class="nav-label nav-second">ESPAÇO DE TRABALHO</div>
-        <a class="nav-link" href="#equipe" data-nav="team"><span class="icon" aria-hidden="true">group</span>Equipe</a>
-        <a class="nav-link" href="#meu-perfil" data-nav="profile"><span class="icon" aria-hidden="true">group</span>Meu perfil</a>
-        <a class="nav-link" href="#preferencias" data-nav="settings"><span class="icon" aria-hidden="true">settings</span>Acessibilidade</a>
+      <nav class="site-nav" id="internal-nav" aria-label="Área interna" hidden>
+        <a href="#painel">Painel</a>
+        <a href="#chamados">Chamados</a>
+        <a href="#perfil">Perfil</a>
+        <a href="#preferencias">Preferências</a>
+        <button class="button button-small" id="logout" type="button">Sair</button>
       </nav>
-      <div class="sidebar-bottom">
-        <a class="profile-button" id="profile-button" href="#meu-perfil" data-nav="profile" aria-label="Meu perfil"></a>
-        <button class="logout-button" data-action="logout" type="button">Sair da conta</button>
+      <div class="access-tools" role="group" aria-label="Controles de acessibilidade">
+        <button type="button" data-font="-1" aria-label="Diminuir tamanho do texto">A−</button>
+        <button type="button" data-font="1" aria-label="Aumentar tamanho do texto">A+</button>
+        <button type="button" data-theme aria-label="Modo escuro" aria-pressed="false"><span class="theme-symbol" aria-hidden="true">☾</span></button>
       </div>
-    </aside>
-    <button class="sidebar-scrim" id="sidebar-scrim" type="button" aria-label="Fechar menu" hidden></button>
-    <div class="content-shell">
-      <header class="topbar">
-        <div class="header-location">
-          <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><span class="icon" aria-hidden="true">menu</span></button>
-          <span class="top-home">Central de TI</span>
-          <span class="icon breadcrumb-icon" aria-hidden="true">keyboard_arrow_right</span>
-          <strong id="breadcrumb">Visão geral</strong>
-        </div>
-        <div class="header-tools">
-          <!-- O botão de busca global é conectado aos eventos do app.js. -->
-          <button class="search-trigger"
-          <button class="search-trigger" id="global-search" type="button" aria-label="Buscar chamados"><span class="icon" aria-hidden="true">search</span><span class="search-caption">Buscar chamados</span><kbd>Ctrl K</kbd></button>
-          <button class="icon-button" data-action="theme" type="button" aria-label="Alternar tema"><span class="icon" aria-hidden="true">contrast</span></button>
-        </div>
-      </header>
-      <!-- Contêiner central: dashboard, chamados e relatórios são gerados dinamicamente pelo JavaScript. -->
-      <main id="main" tabindex="-1"></main>
     </div>
-  </div>
-  <!-- Rodapé com autoria, e-mail e links públicos para perfil e repositório. -->
-  <footer class="site-footer">
-  <footer class="site-footer">
-    <div><strong>Portal Novara</strong><p>Desenvolvido por Amanda Barros</p>
-      <a href="mailto:amanda.barross@sempreceub.com">amanda.barross@sempreceub.com</a></div>
-    <nav aria-label="Links do rodapé">
-      <a href="#apresentacao">Apresentação</a>
-      <a href="#contato">Contato</a>
-      <a href="https://www.linkedin.com/in/abarross/">LinkedIn</a>
-      <a href="https://github.com/amandabrs/portal-novara">Código no GitHub</a>
-    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div id="home">
+      <h1 class="sr-only">Velora, central de suporte de TI</h1>
+      <!-- Cada slide já existe no HTML. O JavaScript alterna quais ficam visíveis. -->
+      <section class="container hero" aria-label="Destaques da Velora">
+        <div class="carousel" id="carousel" role="region" aria-roledescription="carrossel" aria-label="Suporte de TI">
+          <div class="slides" id="slides">
+            <article class="slide" aria-roledescription="slide" aria-label="1 de 3">
+              <div class="slide-copy">
+                <p class="eyebrow">Central de suporte de TI</p>
+                <h2>Tecnologia mais simples, suporte mais inteligente.</h2>
+                <p>Acompanhe chamados e consulte indicadores de atendimento em um só lugar.</p>
+                <a href="#entrar" class="button button-white">Acessar a plataforma <span aria-hidden="true">↗</span></a>
+              </div>
+              <div class="slide-media"><img src="assets/equipe.jpg" alt="" fetchpriority="high"></div>
+            </article>
+            <article class="slide" aria-roledescription="slide" aria-label="2 de 3" hidden>
+              <div class="slide-copy">
+                <p class="eyebrow">Central de chamados</p>
+                <h2>Cada solicitação no lugar certo.</h2>
+                <p>Encontre chamados por assunto, número ou categoria e acompanhe a etapa de cada atendimento.</p>
+                <a href="#recursos" class="button button-white">Ver recursos <span aria-hidden="true">↓</span></a>
+              </div>
+              <div class="slide-media"><img src="assets/atendimento.jpg" alt=""></div>
+            </article>
+            <article class="slide" aria-roledescription="slide" aria-label="3 de 3" hidden>
+              <div class="slide-copy">
+                <p class="eyebrow">Indicadores de atendimento</p>
+                <h2>Decisões melhores começam com clareza.</h2>
+                <p>Veja quantos chamados aguardam atendimento, quais estão em andamento e quantos foram resolvidos.</p>
+                <a href="#como-funciona" class="button button-white">Como funciona <span aria-hidden="true">↓</span></a>
+              </div>
+              <div class="slide-media"><img src="assets/tecnologia.jpg" alt=""></div>
+            </article>
+          </div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="group" aria-label="Selecionar um slide">
+              <button type="button" data-slide="0" aria-label="Slide 1, central de suporte" aria-current="true"></button>
+              <button type="button" data-slide="1" aria-label="Slide 2, central de chamados"></button>
+              <button type="button" data-slide="2" aria-label="Slide 3, indicadores"></button>
+            </div>
+            <span class="slide-number" id="slide-number" aria-hidden="true">01 / 03</span>
+            <div class="carousel-actions">
+              <button type="button" id="toggle-rotation" aria-label="Pausar carrossel" aria-controls="slides"><span aria-hidden="true">Ⅱ</span></button>
+              <button type="button" id="previous" aria-label="Slide anterior" aria-controls="slides"><span aria-hidden="true">←</span></button>
+              <button type="button" id="next" aria-label="Próximo slide" aria-controls="slides"><span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <p class="sr-only" id="slide-announcement" role="status"></p>
+        </div>
+      </section>
+
+      <section class="container section" id="recursos" aria-labelledby="resources-title">
+        <div class="section-heading" tabindex="-1">
+          <p class="eyebrow">Recursos</p>
+          <h2 id="resources-title">Acompanhe o suporte de TI</h2>
+        </div>
+        <div class="card-grid">
+          <article class="feature-card">
+            <span class="tile-icon" aria-hidden="true"><span class="icon">confirmation_number</span></span>
+            <h3>Central de chamados</h3>
+            <p>Consulte solicitações de acesso, conectividade, equipamentos e aplicativos.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tile-icon" aria-hidden="true"><span class="icon">search</span></span>
+            <h3>Acompanhamento</h3>
+            <p>Veja a prioridade e o status de cada chamado. Use filtros para encontrar o que procura.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tile-icon" aria-hidden="true"><span class="icon">bar_chart</span></span>
+            <h3>Indicadores</h3>
+            <p>Consulte a distribuição dos chamados por status para entender a situação da fila.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section workflow" id="como-funciona" aria-labelledby="workflow-title">
+        <div class="container workflow-layout">
+          <div class="section-heading" tabindex="-1">
+            <p class="eyebrow">Como funciona</p>
+            <h2 id="workflow-title">Da visão geral ao chamado</h2>
+            <p>Conheça a área interna em três etapas.</p>
+          </div>
+          <ol class="steps">
+            <li><h3>Acesse a Velora</h3><p>Use a conta de apresentação indicada na tela de entrada.</p></li>
+            <li><h3>Consulte o painel</h3><p>Veja o total de chamados e quantos estão em cada etapa.</p></li>
+            <li><h3>Encontre uma solicitação</h3><p>Abra a lista e refine os resultados por termo, status ou prioridade.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="container section cta-area">
+        <div class="cta">
+          <div><h2>Conheça a área de suporte</h2><p>Explore o painel e a lista de chamados da Velora.</p></div>
+          <a class="button button-white" href="#entrar">Acessar a plataforma <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <section class="container section contact-layout" id="contato" aria-labelledby="contact-title">
+        <div class="section-heading" tabindex="-1">
+          <p class="eyebrow">Contato</p>
+          <h2 id="contact-title">Como podemos ajudar?</h2>
+          <p id="contact-note">Use o formulário para conferir o preenchimento. O site apenas valida os campos no navegador, sem enviar ou armazenar a mensagem.</p>
+        </div>
+        <form class="panel form-stack" id="contact-form" aria-describedby="contact-note">
+          <div class="form-pair">
+            <label>Nome <input name="nome" autocomplete="name" required maxlength="100"></label>
+            <label>E-mail <input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+          </div>
+          <label>Mensagem <textarea name="mensagem" rows="4" required minlength="10" maxlength="1000" aria-describedby="message-hint"></textarea></label>
+          <small id="message-hint">Escreva pelo menos 10 caracteres.</small>
+          <button class="button" type="submit" disabled>Validar mensagem</button>
+          <p class="form-feedback" id="contact-feedback" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <section class="container login-layout" id="entrar" hidden aria-labelledby="login-title">
+      <div class="login-intro">
+        <p class="eyebrow">Área de suporte</p>
+        <h1 id="login-title" tabindex="-1">Entre na Velora</h1>
+        <p>Consulte o painel, encontre chamados e personalize a interface.</p>
+      </div>
+      <form class="panel form-stack login-form" id="login-form">
+        <div>
+          <h2>Acesse sua conta</h2>
+          <p id="demo-hint">Conta de apresentação <strong>visitante</strong><br>Senha de apresentação <strong>Velora123</strong></p>
+        </div>
+        <label>Usuário <input name="usuario" autocomplete="username" autocapitalize="none" required aria-describedby="demo-hint"></label>
+        <label>Senha <input type="password" name="senha" autocomplete="current-password" required aria-describedby="demo-hint"></label>
+        <button class="button" type="submit" disabled>Entrar <span aria-hidden="true">→</span></button>
+        <p class="form-feedback" id="login-feedback" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="container workspace" id="painel" hidden aria-labelledby="dashboard-title">
+      <div class="section-heading">
+        <p class="eyebrow">Área de suporte</p>
+        <h1 id="dashboard-title" tabindex="-1">Painel de atendimento</h1>
+        <p>Visão geral dos chamados ilustrativos da Velora.</p>
+      </div>
+      <dl class="metric-grid" id="metrics"></dl>
+      <div class="panel dashboard-link">
+        <div><h2>Central de chamados</h2><p>Consulte os detalhes de cada solicitação na lista.</p></div>
+        <a class="button" href="#chamados">Ver chamados <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="container workspace" id="chamados" hidden aria-labelledby="tickets-title">
+      <div class="section-heading">
+        <p class="eyebrow">Área de suporte</p>
+        <h1 id="tickets-title" tabindex="-1">Chamados</h1>
+        <p>Consulte as solicitações ilustrativas por assunto, status ou prioridade.</p>
+      </div>
+      <div class="panel filters" role="search" aria-label="Buscar e filtrar chamados">
+        <label>Buscar <input type="search" id="ticket-search" placeholder="Título, número ou categoria"></label>
+        <label>Status
+          <select id="ticket-status">
+            <option value="">Todos os status</option>
+            <option>Aberto</option><option>Em andamento</option><option>Resolvido</option>
+          </select>
+        </label>
+        <label>Prioridade
+          <select id="ticket-priority">
+            <option value="">Todas as prioridades</option>
+            <option>Alta</option><option>Média</option><option>Baixa</option>
+          </select>
+        </label>
+      </div>
+      <p id="ticket-count" role="status"></p>
+      <ul id="ticket-list" class="ticket-list" aria-label="Resultados da busca"></ul>
+      <p class="panel" id="no-tickets" hidden>Nenhum chamado corresponde à busca.</p>
+    </section>
+
+    <section class="container workspace" id="perfil" hidden aria-labelledby="profile-title">
+      <div class="section-heading"><p class="eyebrow">Área de suporte</p><h1 id="profile-title" tabindex="-1">Meu perfil</h1></div>
+      <div class="panel profile-card">
+        <div class="avatar" aria-hidden="true">MC</div>
+        <div>
+          <h2>Marina Costa</h2>
+          <p>Perfil de apresentação</p>
+          <dl><dt>Usuário</dt><dd>visitante</dd><dt>Área</dt><dd>Operações</dd><dt>Acesso</dt><dd>Consulta</dd></dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="container workspace" id="preferencias" hidden aria-labelledby="settings-title">
+      <div class="section-heading"><p class="eyebrow">Área de suporte</p><h1 id="settings-title" tabindex="-1">Preferências de acessibilidade</h1></div>
+      <div class="panel settings-panel">
+        <div class="setting">
+          <div><h2>Tamanho do texto</h2><p>Ajuste a escala de texto da interface.</p></div>
+          <div class="access-tools" role="group" aria-label="Tamanho do texto">
+            <button type="button" data-font="-1" aria-label="Diminuir tamanho do texto">A−</button>
+            <output id="font-scale" aria-label="Escala do texto">100%</output>
+            <button type="button" data-font="1" aria-label="Aumentar tamanho do texto">A+</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div><h2>Aparência</h2><p>Escolha o tema da interface.</p></div>
+          <button class="button button-outline" type="button" data-theme aria-pressed="false"><span class="theme-symbol" aria-hidden="true">☾</span> Modo escuro</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="public-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#inicio" aria-label="Velora, início"><span class="brand-mark" aria-hidden="true"></span><span>velora</span></a>
+        <p>Central de suporte de TI para consultar solicitações e acompanhar o atendimento.</p>
+      </div>
+      <div><h2>Navegação</h2><a href="#inicio">Início</a><a href="#recursos">Recursos</a><a href="#como-funciona">Como funciona</a></div>
+      <div><h2>Recursos e soluções</h2><a href="#recursos">Central de chamados</a><a href="#como-funciona">Acompanhamento</a><a href="#entrar">Acesso à plataforma</a></div>
+      <div><h2>Contato</h2><a href="#contato">Formulário de contato</a><a href="https://github.com/amandabrs/portal-novara/tree/velora-simplificada">Repositório no GitHub</a></div>
+    </div>
+    <div class="container footer-bottom"><small>© 2026 Velora. Todos os direitos reservados.</small></div>
   </footer>
-  <!-- Dialog nativo: janelas de cadastro, detalhes de chamados e ações de confirmação. -->
-  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
-  <!-- aria-live anuncia mensagens de sucesso/erro também para tecnologias assistivas. -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="container">Ative o JavaScript para usar os controles do carrossel e acessar a área interna.</p></noscript>
+
+  <!-- O modelo guarda a estrutura de um chamado, reutilizada para cada resultado. -->
+  <template id="ticket-template">
+    <li class="ticket">
+      <div><span class="ticket-id"></span><h2></h2><p></p></div>
+      <div class="ticket-tags"><span class="status-tag"></span><span class="priority-tag"></span></div>
+    </li>
+  </template>
 </body>
 </html>

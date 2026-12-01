@@ -1,40 +1,126 @@
-# Velora
+# Velora — Central de Suporte de TI
 
-A Velora é uma central de suporte de TI para consultar chamados e indicadores de atendimento. A página pública apresenta os recursos e dá acesso a uma área interna com dados fictícios. Esta versão simplificada faz parte do trabalho de Desenvolvimento de Interfaces.
+A **Velora** é uma interface de suporte de TI que criei para apresentar uma forma simples de consultar chamados, visualizar indicadores e navegar entre as áreas de atendimento. Desenvolvi a página com **HTML, CSS e JavaScript puro**, como parte da disciplina de Desenvolvimento de Interfaces.
 
-[Abrir a Velora no GitHub Pages](https://amandabrs.github.io/velora/)
+Nesta versão, mantive uma página inicial com carrossel, apresentação de recursos, formulário de contato e uma área interna com painel, chamados e perfil. Os dados são fictícios e servem para mostrar como a interface funciona.
 
-## Como executar
+- [Ver os arquivos da Velora](https://github.com/amandabrs/portal-novara/tree/velora-simplificada)
+- [Acompanhar os commits dessa versão](https://github.com/amandabrs/portal-novara/commits/velora-simplificada/)
+- [Comparar com a versão anterior (Portal Novara)](https://github.com/amandabrs/portal-novara/compare/main...velora-simplificada)
 
-Baixe a branch `velora-simplificada` e abra `index.html` no navegador. Não é preciso instalar pacotes ou gerar arquivos. Se preferir servir a pasta localmente, execute `python -m http.server 8000` com Python 3 e acesse `http://localhost:8000`.
+## Como abrir o projeto
 
-Selecione **Entrar** e use a conta de apresentação.
+1. Acesse a branch `velora-simplificada` no GitHub e baixe os arquivos em **Code → Download ZIP**.
+2. Extraia a pasta e abra o arquivo `index.html` no navegador.
+3. Se quiser usar um servidor local, abra a pasta no terminal e execute `python -m http.server 8000` com Python 3 instalado. Depois, acesse `http://localhost:8000`.
+4. Não é necessário instalar frameworks ou gerar arquivos antes de abrir o site.
 
-- Usuário: `visitante`
-- Senha: `Velora123`
+## Roteiro para conhecer a Velora
 
-## Tecnologias e arquivos
+Na página inicial, você encontra o carrossel, os recursos, a seção **Como funciona**, o formulário de contato e o botão **Entrar**.
 
-- **HTML5 · `index.html`** organiza a navegação, os três slides, os formulários, as telas internas e o rodapé. O elemento `template` define o HTML de cada item da lista de chamados.
-- **CSS3 · `style.css`** define as variáveis de cor usadas pelos dois temas. Flexbox, Grid e as consultas de mídia ajustam o layout à largura da tela. A maioria dos espaçamentos e textos usa `rem`, unidade relativa ao tamanho definido no elemento raiz.
-- **JavaScript puro · `script.js`** conecta as telas e os eventos ao DOM. O array `tickets` contém os dados fixos. O mesmo array alimenta os indicadores e a busca.
-- **`assets/`** reúne as três fotos do carrossel, a fonte Manrope e os ícones Material Symbols Rounded, com as atribuições e licenças disponíveis localmente.
+Para acessar a parte interna, use estes dados **fictícios**:
 
-## Como os recursos funcionam
+| Campo | Dados de acesso |
+|---|---|
+| Usuário | `visitante` |
+| Senha | `Velora123` |
 
-- **Carrossel.** `showSlide()` alterna o atributo `hidden` dos slides. `scheduleRotation()` usa um temporizador de cinco segundos. A rotação pausa enquanto o ponteiro ou o foco está no carrossel e ao ocultar a aba. O uso de setas ou indicadores interrompe a rotação até que a pessoa selecione reproduzir. A preferência por movimento reduzido inicia a rotação pausada.
-- **Navegação.** `renderPage()` lê o trecho da URL depois de `#`, exibe a seção correspondente e move o foco após a navegação. O acesso às telas internas depende da sessão local de apresentação.
-- **Chamados.** `renderTickets()` usa `filter()` para combinar busca por número, título ou categoria com status e prioridade. A busca ignora maiúsculas e acentos.
-- **Acessibilidade.** `applyPreferences()` muda o tamanho de fonte da raiz e o atributo `data-theme`. O CSS propaga essas escolhas pela interface. O navegador guarda as preferências quando permite armazenamento local.
-- **Contato.** O formulário usa as restrições do HTML e a função `validateContact()` para conferir o preenchimento. A confirmação informa que a mensagem não foi enviada.
+1. **Página inicial:** observe os três slides do carrossel. Ele avança automaticamente a cada cinco segundos quando não está pausado e nem sendo usado. Experimente as setas, as bolinhas e o botão de pausa/reprodução.
+2. **Acessibilidade:** teste os botões **A−**, **A+** e o modo claro/escuro, que ficam no cabeçalho. O ajuste da fonte vai de 87,5% a 150%.
+3. **Contato:** preencha os campos para verificar a validação. O formulário **não envia mensagens**.
+4. **Entrada:** clique em **Entrar** e use o usuário e a senha acima.
+5. **Painel:** visualize os totais calculados a partir dos chamados de exemplo.
+6. **Chamados:** pesquise pelo título, número ou categoria e use os filtros de status e prioridade.
+7. **Perfil e preferências:** consulte o perfil de exemplo e ajuste a aparência da página.
+8. **Saída:** clique em **Sair** para voltar à página inicial.
 
-## Limitações
+## Como organizei o código
 
-O acesso de apresentação é conferido pelo JavaScript do navegador e vale para a aba. Ele ilustra o fluxo de entrada e saída. A conta e os chamados são fictícios, armazenados como dados fixos no código. O perfil é somente para leitura. O projeto funciona sem servidor de aplicação, banco de dados, serviço de autenticação ou serviço de mensagens. Use dados fictícios ao experimentar o formulário de contato.
+Separei o projeto em três arquivos principais para ficar mais fácil entender o papel de cada um:
 
-## Ferramentas de apoio e créditos
+1. **Estrutura — `index.html`.** Coloquei nele os menus, o carrossel com três slides, os cartões de recursos, os formulários, as áreas internas e o rodapé. Usei elementos HTML semânticos, como `header`, `nav`, `main`, `section` e `footer`.
+2. **Visual — `style.css`.** Concentrei as cores em variáveis CSS e usei **Flexbox**, **Grid** e **media queries** para adaptar a página a diferentes tamanhos de tela. O tema escuro troca os valores dessas variáveis.
+3. **Interações — `script.js`.** Usei JavaScript para identificar cliques, trocar slides, mudar o tema e o tamanho do texto, controlar a navegação e filtrar os chamados. As mudanças visuais são feitas pela manipulação do **DOM**.
+4. **Imagens e fontes — `assets/`.** Guardei as fotografias do carrossel, a fonte Manrope e os ícones usados na interface, com seus arquivos de licença.
 
-- Git e GitHub para versionamento. ChatGPT/Codex para apoio na implementação, revisão e verificação.
-- Node.js para conferir a sintaxe do JavaScript e Google Chrome para verificar a interface e os fluxos.
-- Fotografias ilustrativas do Pexels, sob a [licença Pexels](https://www.pexels.com/license/). [Equipe](https://www.pexels.com/photo/3184292/), [atendimento](https://www.pexels.com/photo/3769146/) e [tecnologia](https://www.pexels.com/photo/3861969/).
-- Licenças da fonte Manrope e dos ícones Material Symbols Rounded na pasta `assets/`.
+## Como funcionam as principais partes
+
+### Carrossel
+
+Os três slides estão no HTML. No JavaScript, a função `showSlide()` escolhe qual aparece, atualiza os indicadores e mostra a numeração. A função `scheduleRotation()` usa `setTimeout()` para programar a troca após **cinco segundos**.
+
+A troca automática pausa durante a interação com o carrossel, quando a página não está visível e quando o usuário a desativa. Também respeita a preferência do dispositivo por movimento reduzido.
+
+### Navegação e entrada
+
+A função `renderPage()` usa a parte da URL depois do símbolo `#` para escolher a tela. Assim, consigo mostrar as seções sem precisar criar um arquivo HTML para cada uma.
+
+O menu público aparece antes da entrada. Depois, a interface passa a mostrar **Painel**, **Chamados**, **Perfil** e **Preferências**. O estado dessa sessão de apresentação fica no `sessionStorage`, apenas na aba do navegador.
+
+### Chamados e indicadores
+
+Os oito chamados são objetos de exemplo dentro do array `tickets`, no `script.js`. Usei `filter()` para contar chamados por status e para combinar pesquisa por texto, status e prioridade.
+
+A função `renderTickets()` atualiza os resultados na tela. Para montar cada item, ela copia o elemento `template` que está no HTML. A pesquisa ignora diferenças entre letras maiúsculas, minúsculas e acentos.
+
+### Tema e tamanho da fonte
+
+A função `applyPreferences()` altera o atributo `data-theme` do HTML e o tamanho da fonte da raiz. O CSS usa essas informações para atualizar as cores e acompanhar a escala escolhida.
+
+As preferências são guardadas no `localStorage` quando o navegador permite, para não precisar escolher tudo de novo a cada acesso.
+
+### Formulário de contato
+
+Usei os atributos `required`, `type="email"` e limites de caracteres no HTML. A função `validateContact()` confere o nome e o tamanho da mensagem. O botão apenas valida o preenchimento: **não há envio para e-mail ou servidor**.
+
+## Cores, responsividade e acessibilidade
+
+Escolhi o **roxo** como cor principal para destacar botões, links importantes e o carrossel. Combinei fundos claros com textos escuros para facilitar a leitura. No modo escuro, utilizei fundos em tons profundos de roxo e textos claros.
+
+Algumas cores definidas no CSS:
+
+| Uso | Tema claro | Tema escuro |
+|---|---|---|
+| Fundo da página | `#f9f8fc` | `#161222` |
+| Superfície dos cartões | `#ffffff` | `#201a2e` |
+| Texto principal | `#1d1733` | `#f7f2ff` |
+| Cor principal dos botões | `#5830b5` | `#c6aeff` |
+
+Também incluí:
+- Botões para aumentar e diminuir o texto;
+- Alternância entre tema claro e escuro;
+- Indicadores e controles manuais no carrossel;
+- Opção de pausar a reprodução automática;
+- Foco visível para navegação por teclado;
+- Link para pular diretamente ao conteúdo;
+- Rótulos nos formulários e textos de apoio para leitores de tela;
+- Layout que se adapta ao computador e ao celular.
+
+Essas escolhas seguem princípios de usabilidade e acessibilidade. Uma avaliação completa de conformidade com a WCAG exigiria testes adicionais em diferentes dispositivos e tecnologias assistivas.
+
+## Limitações desta versão
+
+A Velora é uma **aplicação front-end estática**. Não possui backend, banco de dados, autenticação de produção nem serviço de envio de mensagens.
+
+O login usa credenciais fixas para apresentar a navegação. Os chamados e o perfil são fictícios e não podem ser alterados pelo visitante. O acesso visual às áreas internas não representa um controle de segurança real.
+
+Preferi manter essas funções mais simples para conseguir estudar e explicar com clareza a estrutura e as interações do site.
+
+## Versionamento com Git e GitHub
+
+Mantive o **Portal Novara original na branch `main`** e desenvolvi a Velora na **`velora-simplificada`**. Assim, consigo comparar as versões sem perder o código anterior.
+
+Os commits registram as alterações feitas no projeto. Usei mensagens em português para identificar as etapas de desenvolvimento e as revisões dos comentários.
+
+## Ferramentas, créditos e referências
+
+- **Tecnologias:** HTML5, CSS3 e JavaScript, sem framework front-end.
+- **Versionamento:** Git e GitHub.
+- **Apoio ao desenvolvimento:** ChatGPT/Codex, utilizados para implementação, organização, revisão e explicações do código.
+- **Verificação e execução local:** Node.js para verificação de sintaxe, navegador para conferir a interface e Python 3 como opção de servidor local.
+- **Acessibilidade:** [WCAG 2.2 — W3C](https://www.w3.org/TR/WCAG22/) e [MDN — Introdução à acessibilidade](https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Accessibility).
+- **Armazenamento no navegador:** [MDN — Web Storage API](https://developer.mozilla.org/pt-BR/docs/Web/API/Web_Storage_API).
+- **Publicação:** [GitHub Docs — GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+- **Fotografias:** Pexels, conforme a [licença Pexels](https://www.pexels.com/license/): [equipe](https://www.pexels.com/photo/3184292/), [atendimento](https://www.pexels.com/photo/3769146/) e [tecnologia](https://www.pexels.com/photo/3861969/).
+- **Fontes e ícones:** Manrope e Material Symbols Rounded, com as licenças na pasta `assets/`.
